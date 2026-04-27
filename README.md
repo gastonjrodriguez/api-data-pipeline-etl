@@ -1,41 +1,45 @@
-# API Data Pipeline (ETL)
+# API Data Pipeline
 
-Pipeline en Python que consume una API, transforma datos de órdenes y genera outputs en formato Parquet, incluyendo datasets particionados para analisis.
+A Python-based pipeline that consumes an API, transforms order data, and generates outputs in Parquet format, including partitioned datasets for analysis.
 
-## Objetivos del proyecto
+## Project Objectives
 
-- Extraer datos desde una API REST
-- Transformar y enriquecer órdenes de ecommerce
-- Validar calidad básica de datos
-- Guardar los resultados listos para analisis
+- Extract data from a REST API.
+- Transform and enrich e-commerce orders.
+- Validate basic data quality.
+- Save results in analysis-ready format.
 
-## Arquitectura
+## Architecture
 
 **ETL Batch**
-- Extract: Llamada HTTP con reintentos y manejo de errores
-- Transform: Limpieza, tipado y enriquecimiento de datos
-- Load: Persistencia en Parquet (particionado y consolidado)
+- Extract: HTTP calls featuring retries and error handling.
+- Transform: Data cleaning, type casting, and enrichment.
+- Load: Persistence in Parquet format (both partitioned and consolidated).
 
-## Requisitos
+## Requirements
 
 - Python 3.9+
-- Librerias:
+- Libraries:
   - requests
   - pandas
   - pyarrow (o fastparquet)
   - python-dotenv
 
-```bash
+```
 pip install requests pandas pyarrow python-dotenv
 ```
 
-## Configuracion
+## Configuration
 
-Archivo `config.py` en el root del proyecto, que toma las variables creadas en .env (el archivo `.env` no debe subirse al repositorio).
-Se agregó un archivo `.env.example` para referencia.
+The `config.py` file in the project root manages variables loaded from `.env` (note: the `.env` file should not be uploaded to the repository).
+A `.env.example` file has been included for reference.
 
-## Ejecucion
+## Execution
 
-```bash
+```
 python main.py
 ```
+
+## Author
+
+Gaston Rodriguez
